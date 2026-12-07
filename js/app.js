@@ -1,3 +1,4 @@
+import "./errors.js";
 import {
   TOTAL_SHOTS, LEVEL_TARGETS, LEVEL_SHOTS, photos, currentLevel, currentShot,
   headingLost, isDone, resetSession, restoreSession,
@@ -21,6 +22,7 @@ import { describeDevice } from "./device.js";
 import { stitchCapture, warmViewer } from "./library.js";
 import { canPreview, renderPreview } from "./preview.js";
 import { resetVoice, startVoice, stopVoice, resumeVoice, repeatVoice, toggleVoice, voiceMuted } from "./voice.js";
+import { reportOpen } from "./report.js";
 
 const $ = (id) => document.getElementById(id);
 const intro = $("intro"), capture = $("capture");
@@ -212,7 +214,7 @@ function renderLoop(now) {
   if (gyroActive && rawPitch !== null) updateTilt(displayPitch);
   if (gyroActive && rawYaw !== null) anchorHeading(displayYaw);
   if (shotStart && rawRotation) shotDrift = Math.max(shotDrift, rotationAngle(shotStart, rawRotation));
-  if (updateAutoShot(now, busy || waiting) && now >= retryAfter) shoot();
+  if (updateAutoShot(now, busy || waiting || reportOpen()) && now >= retryAfter) shoot();
   drawDome();
   if (!hasVFC) drawTargets(holdProgress);
   countFrame(now);

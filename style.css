@@ -23,6 +23,8 @@
   --i-sound: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5l4.5-4v13l-4.5-4H4z'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E");
   --i-mute: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5l4.5-4v13l-4.5-4H4z'/%3E%3Cpath d='M16 9.5l5 5M21 9.5l-5 5'/%3E%3C/svg%3E");
   --i-volume: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5h3.5l4.5-4v13l-4.5-4H4z'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E");
+  --i-report: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 21V3.5'/%3E%3Cpath d='M5.5 4h12l-2.5 4.5 2.5 4.5h-12'/%3E%3C/svg%3E");
+  --i-report-white: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 21V3.5'/%3E%3Cpath d='M5.5 4h12l-2.5 4.5 2.5 4.5h-12'/%3E%3C/svg%3E");
   --i-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 15V4M7 9l5-5 5 5M4 20h16'/%3E%3C/svg%3E");
 }
 
@@ -225,7 +227,7 @@ button, label { cursor: pointer; }
   z-index: 2;
   top: 0;
   display: grid;
-  grid-template-columns: 42px 1fr auto;
+  grid-template-columns: 42px 1fr auto auto;
   align-items: center;
   gap: 14px;
   height: var(--bar);
@@ -552,6 +554,56 @@ button, label { cursor: pointer; }
 .dialog.confirm::before { display: none; } /* the circle carries the volume icon */
 .dialog-actions { display: grid; gap: 8px; }
 .btn.danger { background: var(--danger); }
+
+.report-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+}
+.report-btn::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: var(--i-report) center / contain no-repeat;
+  mask: var(--i-report) center / contain no-repeat;
+}
+.report-btn:focus-visible { outline-color: #fff; }
+#intro > .report-btn, #login > .report-btn { position: fixed; z-index: 3; top: calc(env(safe-area-inset-top) + 4px); right: 6px; }
+.viewer-top .report-btn { margin-left: auto; }
+.status .report-btn { align-self: center; width: 40px; height: 40px; margin: -8px -10px -8px -2px; }
+
+.dialog.report { width: min(400px, calc(100% - 32px)); }
+.dialog.report::before { background: var(--i-report-white) center / 26px no-repeat, var(--olive); }
+.dialog.report p { margin-bottom: 14px; font-size: 0.9rem; }
+#report-text {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  border-radius: 4px;
+  resize: vertical;
+  color: var(--fg);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  text-align: left;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#report-text:focus { outline: none; border: 2px solid var(--olive); padding: 9px 11px; }
+.dialog .report-status { margin: 12px 0 0; font-size: 0.9rem; }
+.report-status.error { color: var(--danger); }
+.report-status.done { color: var(--olive); }
+.dialog.report .dialog-actions { margin-top: 16px; }
 
 /* While a slow capture is still taking the picture, around the aim point. */
 .holding { position: absolute; top: 50%; left: 50%; pointer-events: none; }

@@ -13,6 +13,7 @@
 <body>
 
 <section id="intro" class="screen active">
+  <button type="button" class="report-btn" aria-label="Relatar um problema"></button>
   <div class="intro-box">
     <img class="intro-art" src="dome.png" alt="" width="300" height="300">
     <h1>Captura 360</h1>
@@ -27,6 +28,7 @@
 </section>
 
 <section id="login" class="screen hidden">
+  <button type="button" class="report-btn" aria-label="Relatar um problema"></button>
   <form id="login-form" class="intro-box">
     <h1>Meus panoramas</h1>
     <p>Entre para ver os panoramas costurados a partir das suas capturas.</p>
@@ -45,6 +47,7 @@
   <header class="library-top">
     <button id="library-back-btn" class="link">← Captura</button>
     <h1>Meus panoramas</h1>
+    <button type="button" class="report-btn" aria-label="Relatar um problema"></button>
     <button id="logout-btn" class="link">Sair</button>
   </header>
   <label class="btn upload">
@@ -59,6 +62,7 @@
   <div id="viewer-stage" class="viewer-stage"></div>
   <header class="viewer-top">
     <button id="viewer-back-btn" class="link">← Panoramas</button>
+    <button type="button" class="report-btn" aria-label="Relatar um problema"></button>
     <button id="download-btn" class="link hidden">Baixar</button>
   </header>
   <button id="sensor-btn" class="btn sensor-btn hidden">Ativar sensores</button>
@@ -78,6 +82,7 @@
       <span id="level-label">Nível 1 de 5</span>
       <span id="shot-label">Foto 1 de 12</span>
       <button id="voice-btn" class="voice-btn" aria-label="Desligar voz"></button>
+      <button type="button" class="report-btn" aria-label="Relatar um problema"></button>
     </div>
     <div id="perf" class="perf"></div>
   </header>
@@ -110,6 +115,19 @@
   <h2 id="volume-title">Aumente o volume</h2>
   <p>A captura tem instruções por voz. Aumente o volume e tire o celular do modo silencioso.</p>
   <button id="volume-ok" class="btn">Entendi</button>
+</dialog>
+
+<dialog id="report-dialog" class="dialog report" aria-labelledby="report-title">
+  <form id="report-form" novalidate>
+    <h2 id="report-title">Relatar um problema</h2>
+    <p>Junto com o seu relato vão informações técnicas do celular e do navegador, sem fotos e sem o seu e-mail. Os dados são enviados para a UFSM e usados só para encontrar e corrigir problemas do app.</p>
+    <textarea id="report-text" rows="5" maxlength="2000" placeholder="O que aconteceu?" aria-label="O que aconteceu?"></textarea>
+    <p id="report-status" class="report-status hidden" role="status" aria-live="polite"></p>
+    <div class="dialog-actions">
+      <button type="submit" id="report-send" class="btn">Enviar</button>
+      <button type="button" id="report-close" class="btn secondary">Cancelar</button>
+    </div>
+  </form>
 </dialog>
 
 <script src="https://accounts.google.com/gsi/client" defer></script>
