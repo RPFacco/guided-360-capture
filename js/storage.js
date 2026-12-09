@@ -5,6 +5,12 @@ import { shotsBefore, TOTAL_SHOTS } from "./session.js";
 // modes), or when a write fails, the photo stays in RAM.
 const STORE = "photos";
 let db = null;
+let writes = Promise.resolve();
+
+function queue(task) {
+  writes = writes.then(task, task);
+  return writes;
+}
 
 function openDB() {
   return new Promise((resolve) => {
@@ -46,23 +52,28 @@ export function savePhoto(entry) {
     target: entry.target || null, sharpness: entry.sharpness || null,
     blurry: !!entry.blurry, takenAt: entry.takenAt || null,
   };
-  idb("readwrite", (s) => s.put({ blob: entry.blob, meta }, photoKey(entry)))
+  const blob = entry.blob;
+  queue(async () => {
+    const bytes = await blob.arrayBuffer();
+    await idb("readwrite", (s) => s.put({ bytes, type: blob.type, meta }, photoKey(entry)));
+  })
     .then(() => { entry.blob = null; }) // stored: drop the RAM copy
     .catch(() => {});                   // stays in RAM; export reads it from the entry
 }
 
 export function deletePhoto(p) {
-  if (db) idb("readwrite", (s) => s.delete(photoKey(p))).catch(() => {});
+  if (db) queue(() => idb("readwrite", (s) => s.delete(photoKey(p)))).catch(() => {});
 }
 
 export async function clearStorage() {
-  if (db) await idb("readwrite", (s) => s.clear()).catch(() => {});
+  if (db) await queue(() => idb("readwrite", (s) => s.clear())).catch(() => {});
 }
 
 export async function readPhoto(p) {
   if (p.blob) return p.blob;
   if (!db) return null;
   const rec = await idb("readonly", (s) => s.get(photoKey(p)));
+  if (rec && rec.bytes) return new Blob([rec.bytes], { type: rec.type || "image/jpeg" });
   return rec && rec.blob ? rec.blob : rec;
 }
 
