@@ -90,6 +90,7 @@ async function begin(resume) {
         p.rotation = m.rotation; p.fov = m.fov; p.target = m.target;
         p.sharpness = m.sharpness || null;
         p.blurry = !!m.blurry;
+        p.takenAt = m.takenAt || null;
         adoptFov(m.fov);
       }
     }
@@ -306,6 +307,7 @@ async function shoot() {
       shot: currentShot + 1,
       score: sharpness ? round4(sharpness.score) : null,
       contrast: sharpness ? round4(sharpness.contrast) : null,
+      at: new Date().toISOString(),
     });
     shotFailed();                        // a dropped shot, not a taken one
     rejectStreak++;
@@ -359,12 +361,21 @@ async function packPhotos() {
       target: p.target || null,
       sharpness: p.sharpness || null,
       blurry: !!p.blurry,
+      takenAt: p.takenAt || null,
     });
   }
+
+  const times = photos.map((p) => p.takenAt).filter(Boolean).sort();
+  const first = times[0] || null, last = times[times.length - 1] || null;
 
   const doc = {
     format: "guided-360-capture/v1",
     generated: new Date().toISOString(),
+    capture: {
+      startedAt: first,
+      finishedAt: last,
+      seconds: first ? Math.round((Date.parse(last) - Date.parse(first)) / 1000) : null,
+    },
     device: await describeDevice(),
     shotLayout: { tiltDegrees: LEVEL_TARGETS, shotsPerLevel: LEVEL_SHOTS },
     fovSource: fovSources.size === 1 ? [...fovSources][0] : "mixed",

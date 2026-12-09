@@ -44,7 +44,7 @@ export function savePhoto(entry) {
   const meta = {
     rotation: entry.rotation || null, fov: entry.fov || null,
     target: entry.target || null, sharpness: entry.sharpness || null,
-    blurry: !!entry.blurry,
+    blurry: !!entry.blurry, takenAt: entry.takenAt || null,
   };
   idb("readwrite", (s) => s.put({ blob: entry.blob, meta }, photoKey(entry)))
     .then(() => { entry.blob = null; }) // stored: drop the RAM copy

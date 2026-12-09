@@ -70,6 +70,7 @@ export function shotTaken(blob, rotation, fov, sharpness, blurry) {
   const entry = {
     level: currentLevel, shot: currentShot, blob, rotation: rotation || null,
     fov: fov || null, target, sharpness: sharpness || null, blurry: !!blurry,
+    takenAt: new Date().toISOString(),
   };
   photos.push(entry);
 
